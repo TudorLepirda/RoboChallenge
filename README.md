@@ -1,4 +1,5 @@
 # Karkinos-14 — Autonomous Humanoid Biped (RoboChallenge 2026)
+<img width="768" height="1024" alt="robot_hero" src="https://github.com/user-attachments/assets/fe05475f-2d62-4d8b-98a8-a50a5a803db3" />
 
 Autonomous ESP32 firmware for a **14-DOF humanoid combat biped** (adapted from the Karkinos SS 3D-printed chassis, removing the two wrist/hand servos) built for **RoboChallenge 2026**.
 
@@ -9,6 +10,8 @@ Autonomous ESP32 firmware for a **14-DOF humanoid combat biped** (adapted from t
 - **1-Meter Virtual Ring Geofence**: 2D dead-reckoning odometry fused with IMU yaw heading tracks $(x, y, \theta)$ inside a `1.0 m` diameter ring (`0.50 m` radius, `0.42 m` hard safety limit). Predictive boundary checks block outward lunges and automatically pivot + return to the ring center before exiting.
 - **Closed-Loop PD Balance & Fall Recovery**: Complementary-filtered MPU6050 attitude drives real-time pitch/roll compensation on the ankles and hips, lowers the CoM into `CROUCH_GUARD` when pushed hard, and automatically executes `RECOVER_PRONE`, `RECOVER_SUPINE`, or `RECOVER_ROLL_SIDE` get-up sequences when knocked down.
 - **Combat Repertoire**: Left jab, right cross, 1-2 punch combo, two-handed sumo push, lateral dodge strafes, radar sweep search, and 2-link analytical planar leg IK helpers.
+
+<img width="768" height="1024" alt="build_frame_assembly" src="https://github.com/user-attachments/assets/dbd9308e-1798-4c2a-925f-53378829213e" />
 
 ## Hardware & Pinout
 
@@ -22,6 +25,7 @@ Autonomous ESP32 firmware for a **14-DOF humanoid combat biped** (adapted from t
 | **ToF (I2C `0x29`)** | VL53L0X (Opponent Range) | `SDA=21, SCL=22` |
 
 > **Power note**: All 14 servos must be powered from a high-current step-down BEC (5 V–6 V, common GND with the ESP32), never from the ESP32 5 V pin.
+<img width="900" height="618" alt="cad_fist_bracket" src="https://github.com/user-attachments/assets/92636bcf-e3b8-486f-bcf8-73bdac978805" />
 
 ## Repository Layout
 
